@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>PRODUCT CARDS</title>
+
+
+</head>
+<body>
+
+    
+
+
+<div class="container">
+    <div class="row" id="mycards">
+
+    </div>
+</div>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+
+
+<script>
+
+fetch("card.json")
+.then(response => response.json())
+.then(cards => {
+
+    for (var a = 0; a < cards.length; a++) {
+
+        document.getElementById("mycards").innerHTML += `
+
+        <div class="col-md-4 mb-3">
+            <div class="card" style="width: 18rem;">
+                <img src="${cards[a].pic}" class="card-img-top" alt="${cards[a].title}">
+
+                <div class="card-body">
+                    <h5 class="card-title">${cards[a].title}</h5>
+                    <p class="card-text">${cards[a].dec}</p>
+                    <p class="card-text">Price: ${cards[a].price}</p>
+                    <a href="#" class="btn btn-primary">
+                        Click for more details
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        `;
+    }
+
+});
+</script>
+
+
+</body>
+</html>

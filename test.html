@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+}
+
+/* Header */
+header {
+    background: #172554;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+}
+
+.visitors {
+    text-align: right;
+    font-size: 14px;
+}
+
+/* Navigation */
+nav {
+    background: #1e40af;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    margin: 5px;
+    display: inline-block;
+    transition: all 0.4s ease;
+    border-radius: 5px;
+    opacity: 1;
+}
+
+nav a:hover {
+    background: #facc15;
+    color: #172554;
+    transform: translateY(-3px);
+}
+
+nav a.active {
+    background: #facc15;
+    color: #172554;
+}
+
+/* Main content */
+main {
+    text-align: center;
+    padding: 100px 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+main h1 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+main p {
+    color: #555;
+    font-size: 18px;
+}
+
+/* Fade effects */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* Bottom scrolling ticker */
+.ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #172554;
+    color: white;
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 1000;
+}
+
+.ticker-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 20s linear infinite;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo-area">
+        <img class="logo"
+        src="https://placehold.co/100x100/ffffff/172554?text=LOGO"
+        alt="Website Logo">
+        <h2>My Website</h2>
+    </div>
+
+    <div class="visitors">
+        <strong>Visitors</strong>
+        <div id="visitorCount">Loading...</div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Gallery</a>
+    <a href="#">Contact</a>
+</nav>
+
+<!-- Main Content -->
+<main id="content">
+    <h1>Welcome to My Website</h1>
+    <p>
+        Explore our website with animated menus,
+        attractive effects and a live information ticker.
+    </p>
+</main>
+
+<!-- Bottom Ticker -->
+<div class="ticker">
+    <div class="ticker-content" id="tickerText">
+        Loading date, time and location...
+    </div>
+</div>
+
+<script>
+
+// Visitor Counter (per browser)
+let visitors = localStorage.getItem("visitors") || 0;
+
+visitors = Number(visitors) + 1;
+
+localStorage.setItem("visitors", visitors);
+
+document.getElementById("visitorCount").textContent =
+    visitors;
+
+
+// Menu click and fade effect
+const menuItems = document.querySelectorAll("nav a");
+const content = document.getElementById("content");
+
+menuItems.forEach(item => {
+
+    item.addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+        menuItems.forEach(link => {
+            link.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        content.classList.add("fade-out");
+
+        setTimeout(() => {
+            content.innerHTML =
+                `<h1>${this.textContent}</h1>
+                 <p>Welcome to the ${this.textContent} section.</p>`;
+
+            content.classList.remove("fade-out");
+            content.style.animation = "none";
+            void content.offsetWidth;
+            content.style.animation = "fadeIn 1s ease";
+        }, 500);
+
+    });
+
+});
+
+
+// Date and time
+function updateTicker() {
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString();
+    const time = now.toLocaleTimeString();
+
+    let locationText = "Location unavailable";
+
+    document.getElementById("tickerText").textContent =
+        ` Date: ${date} | Time: ${time} | Location: ${locationText} `;
+
+}
+
+updateTicker();
+setInterval(updateTicker, 1000);
+
+
+
+function getLocation() {
+    const ticker = document.getElementById("tickerText");
+
+    if (!navigator.geolocation) {
+        ticker.textContent += " | Geolocation not supported";
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            ticker.textContent +=
+                ` | Location: Lat ${latitude.toFixed(4)}, Long ${longitude.toFixed(4)}`;
+        },
+
+        function(error) {
+
+            let message = "";
+
+            switch(error.code) {
+                case 1:
+                    message = "Location permission denied";
+                    break;
+                case 2:
+                    message = "Location unavailable";
+                    break;
+                case 3:
+                    message = "Location request timeout";
+                    break;
+                default:
+                    message = "Location error";
+            }
+
+            ticker.textContent += " | " + message;
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+}
+
+getLocation();
+
+
+</script>
+
+</body>
+</html>

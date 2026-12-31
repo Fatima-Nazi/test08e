@@ -1,0 +1,11 @@
+
+
+
+
+[
+    {"title":"CAR1","price":5000000,"dec":"this is an automatic car","pic":"a.jpg"},
+    {"title":"CAR2","price":6000000,"dec":"this is an automatic car","pic":"b.jpg"},
+    {"title":"CAR3","price":7000000,"dec":"this is an automatic car","pic":"c.jpg"},
+    {"title":"CAR4","price":8000000,"dec":"this is an automatic car","pic":"d.jpg"},
+    {"title":"CAR5","price":9000000,"dec":"this is an automatic car","pic":"e.jpg"}
+]
